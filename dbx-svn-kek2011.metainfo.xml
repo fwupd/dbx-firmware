@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Copyright 2026 Richard Hughes <richard@hughsie.com> -->
+<component type="firmware">
+  <id>com.microsoft.dbx.svn.kek2011.firmware</id>
+  <name>UEFI dbx</name>
+  <name_variant_suffix>Secure Version Number</name_variant_suffix>
+  <summary>Update the Microsoft Secure Version Number in the UEFI revocation database</summary>
+  <description>
+    <p>
+      This update adds a Secure Version Number (SVN) to the UEFI revocation database, which prevents
+      older Windows boot managers with a lower SVN from running.
+    </p>
+    <p>
+      This update is signed by the Microsoft Corporation KEK CA 2011.
+    </p>
+  </description>
+  <provides>
+    <!-- UEFI\CRT_A1117F516A32CEFCBA3F2D1ACE10A87972FD6BBE8FE0D0B996E09E65D802A503&ARCH_X64&TYPE_SVN, Microsoft Corporation KEK CA 2011 -->
+    <firmware type="flashed">d0bd0172-8943-5af5-92e8-dc89c1b7b42e</firmware>
+  </provides>
+  <requires>
+    <id compare="ge" version="2027.0">org.freedesktop.fwupd</id>
+    <!-- the replacement Windows UEFI CA 2023 must already be in the db, UEFI\CRT_A794240D25F0CCB2EC8142DC2F7411890717DEAD -->
+    <firmware>89a825bf-78b5-5f1c-905b-e982b2f02584</firmware>
+  </requires>
+  <url type="homepage">https://support.microsoft.com/help/5025885</url>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>proprietary</project_license>
+  <developer_name>Linux Foundation</developer_name>
+  <categories>
+    <category>X-Configuration</category>
+  </categories>
+  <custom>
+    <value key="LVFS::VersionFormat">number</value>
+    <value key="LVFS::UpdateProtocol">org.uefi.dbx2</value>
+  </custom>
+  <releases>
+    <!-- matches the VersionRaw for SVN 12.0 in uefi-boot-dbx.quirk -->
+    <release version="20261020" date="2026-10-20" urgency="medium">
+      <checksum filename="DBXUpdateSVN-20261020-kek2011.x64.bin" target="content"/>
+      <!-- the SVN 12.0 dbx entry, used to set the device version when installed -->
+      <checksum type="sha256" target="device">01612b139dd5598843ab1c185c3cb2eb9200000c000000000000000000000000</checksum>
+      <description>
+        <p>
+          This update sets the Microsoft Windows boot manager SVN to 12.0 to mitigate
+          Secure Boot bypasses such as BlackLotus.
+        </p>
+        <p>
+          It is only offered when the Windows UEFI CA 2023 certificate is already in the db.
+          Once installed this update cannot be undone without resetting the Secure Boot keys.
+          Windows install media and recovery media using an older boot manager will no longer boot.
+        </p>
+      </description>
+      <issues>
+        <issue type="cve">CVE-2023-24932</issue>
+        <issue type="cve">CVE-2026-45654</issue>
+      </issues>
+    </release>
+  </releases>
+</component>
