@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Copyright 2026 Richard Hughes <richard@hughsie.com> -->
+<component type="firmware">
+  <id>com.microsoft.dbx.pca2011.kek2011.firmware</id>
+  <name>UEFI dbx</name>
+  <name_variant_suffix>Windows Production PCA 2011</name_variant_suffix>
+  <summary>Revoke the Microsoft Windows Production PCA 2011 certificate</summary>
+  <description>
+    <p>
+      This update adds the Microsoft Windows Production PCA 2011 certificate to the UEFI revocation
+      database, which prevents Windows boot managers that are vulnerable to BlackLotus from running.
+    </p>
+    <p>
+      This update is signed by the Microsoft Corporation KEK CA 2011.
+    </p>
+  </description>
+  <provides>
+    <!-- UEFI\CRT_1A8B6903D64CC9AD09D12FCB355663A458A09EF0&TYPE_REVOKE&CRTKEK_9F402B1CC0243CBEDC58A525789816CCCA7687A9 -->
+    <firmware type="flashed">8c40125b-96b6-5f8b-938f-7283313c1f5a</firmware>
+  </provides>
+  <requires>
+    <id compare="ge" version="2027.0">org.freedesktop.fwupd</id>
+    <!-- the replacement Windows UEFI CA 2023 must already be in the db, UEFI\CRT_A794240D25F0CCB2EC8142DC2F7411890717DEAD -->
+    <firmware>89a825bf-78b5-5f1c-905b-e982b2f02584</firmware>
+  </requires>
+  <url type="homepage">https://support.microsoft.com/help/5025885</url>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>proprietary</project_license>
+  <developer_name>Linux Foundation</developer_name>
+  <categories>
+    <category>X-Configuration</category>
+  </categories>
+  <custom>
+    <value key="LVFS::VersionFormat">number</value>
+    <value key="LVFS::UpdateProtocol">org.uefi.dbx2</value>
+    <value key="LVFS::UpdateMessage">Windows install media, recovery media and boot managers signed by the Microsoft Windows Production PCA 2011 certificate will no longer boot. If BitLocker is enabled, make sure the recovery key is available before restarting.</value>
+  </custom>
+  <releases>
+    <release version="20240409" date="2024-04-09" urgency="medium">
+      <checksum filename="DBXUpdate2024.bin" target="content"/>
+      <description>
+        <p>
+          This update revokes the Microsoft Windows Production PCA 2011 certificate to mitigate the
+          BlackLotus Secure Boot bypass.
+        </p>
+        <p>
+          It also sets the minimum Secure Version Number (SVN) of the Windows boot manager and the
+          Windows CD and network boot loaders to 2.0.
+        </p>
+        <p>
+          It is only offered when the Windows UEFI CA 2023 certificate is already in the db, and it
+          will not be installed if any bootloader in the EFI system partition is signed by the
+          revoked certificate.
+          Once installed this update cannot be undone without resetting the Secure Boot keys.
+          Old Windows install media and recovery media will no longer boot.
+        </p>
+      </description>
+      <issues>
+        <issue type="cve">CVE-2023-24932</issue>
+      </issues>
+    </release>
+  </releases>
+</component>

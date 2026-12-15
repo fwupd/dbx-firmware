@@ -8,7 +8,8 @@ all: \
 	DBXUpdate-20260402-x64.cab \
 	DBXUpdate-20260707-x64.cab \
 	DBXUpdateSVN-20261020-kek2011-x64.cab \
-	DBXUpdateSVN-20261020-kek2023-x64.cab
+	DBXUpdateSVN-20261020-kek2023-x64.cab \
+	DBXUpdate-PCA2011-kek2011.cab
 
 clean:
 	rm -f *.zip *.cab
@@ -40,4 +41,6 @@ DBXUpdate-20260707-x64.cab: DBXUpdate-20260707.x64.bin DBXUpdate-20260707.x64.me
 DBXUpdateSVN-20261020-kek2011-x64.cab: DBXUpdateSVN-20261020-kek2011.x64.bin dbx-svn-kek2011.metainfo.xml
 	sudo fwupdtool --force build-cabinet $@ $^
 DBXUpdateSVN-20261020-kek2023-x64.cab: DBXUpdateSVN-20261020-kek2023.x64.bin dbx-svn-kek2023.metainfo.xml
+	sudo fwupdtool --force build-cabinet $@ $^
+DBXUpdate-PCA2011-kek2011.cab: DBXUpdate2024.bin dbx-pca2011-kek2011.metainfo.xml
 	sudo fwupdtool --force build-cabinet $@ $^
