@@ -39,7 +39,7 @@
     <release version="20261020" date="2026-10-20" urgency="medium">
       <checksum filename="DBXUpdateSVN-20261020-kek2023.x64.bin" target="content"/>
       <!-- the SVN 12.0 dbx entry, used to set the device version when installed -->
-      <checksum type="sha256" target="device">01c2ca99c9fe7f6f4981279e2a8a535976000003000000000000000000000000</checksum>
+      <checksum type="sha256" target="device">01612b139dd5598843ab1c185c3cb2eb9200000c000000000000000000000000</checksum>
       <description>
         <p>
           This update sets the Microsoft Windows boot manager SVN to 12.0 to mitigate
